@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IE 10008 Virgen del Carmen · Aula A.V.A.N.C.E</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azul: #1f6feb;
+      --turquesa: #3dd6c4;
+      --amarillo: #f7c948;
+      --gris: #0f172a;
+      --fondo: #0b1224;
+      --texto: #e8f0ff;
+      --tarjeta: rgba(255, 255, 255, 0.06);
+      --borde: rgba(255, 255, 255, 0.12);
+      --radio: 18px;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      min-height: 100%;
+      margin: 0;
+    }
+    body {
+      overflow: hidden;
+    }
+    body.sesion-activa {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      color: var(--texto);
+      background: radial-gradient(circle at 20% 20%, rgba(61, 214, 196, 0.18), transparent 30%),
+                  radial-gradient(circle at 80% 10%, rgba(31, 111, 235, 0.16), transparent 26%),
+                  radial-gradient(circle at 50% 80%, rgba(247, 201, 72, 0.12), transparent 30%),
+                  var(--fondo);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      padding: 32px clamp(16px, 5vw, 60px) 10px;
+      display: grid;
+      gap: 12px;
+      align-items: center;
+      grid-template-columns: 1fr auto;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marca .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--turquesa), var(--azul));
+      display: grid;
+      place-items: center;  
+      color: #082f49;
+      font-family: 'Baloo 2', cursive;
+      font-size: 26px;
+      font-weight: 700;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.18);
+    }
+    .marca .logo picture,
+    .marca .logo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .marca .logo img {
+      object-fit: contain;
+      background: #fff;
+    }
+    .logo.fallback {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--turquesa), var(--azul));
+      color: #082f49;
+      font-family: 'Baloo 2', cursive;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .logo.fallback::before {
+      content: "VC";
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 36px);
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .cta-wrap { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .barra-navegacion {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px clamp(16px, 5vw, 60px);
+      background: rgba(11, 18, 36, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .barra-navegacion a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--texto);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: rgba(255, 255, 255, 0.05);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .barra-navegacion a:hover,
+    .barra-navegacion a:focus-visible {
+      background: rgba(61, 214, 196, 0.18);
+      border-color: rgba(61, 214, 196, 0.45);
+      outline: none;
+    }
+    .barra-navegacion a.activo {
+      background: linear-gradient(120deg, var(--azul), var(--turquesa));
+      color: #051325;
+      border-color: transparent;
+    }
+    .seccion,
+    .hero {
+      scroll-margin-top: 110px;
+    }
+
+    button, .boton {
+      border: none;
+      background: linear-gradient(120deg, var(--azul), var(--turquesa));
+      color: #051325;
+      padding: 12px 16px;
+      border-radius: var(--radio);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover, .boton:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+    .boton-sec {
+      background: rgba(255,255,255,0.08);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .fila {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    label { font-weight: 600; font-size: 14px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--borde);
+      background: rgba(255,255,255,0.04);
+      color: var(--texto);
+      font-size: 15px;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      font-family: inherit;
+    }
+    select {
+      font-weight: 700;
+    }
+    select option {
+      color: #0f172a;
+      background: #f8fbff;
+    }
+
+    .oculto { display: none !important; }
+    .portada {
+      position: fixed;
+      inset: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 20% 30%, rgba(61,214,196,0.12), transparent 30%),
+                  radial-gradient(circle at 80% 10%, rgba(31,111,235,0.12), transparent 26%),
+                  var(--fondo);
+      backdrop-filter: blur(8px);
+      display: grid;
+      align-items: start;
+      justify-items: center;
+      padding: 20px 20px calc(28px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      z-index: 999;
+    }
+    .panel {
+      width: min(960px, 100%);
+      margin: 0 auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--borde);
+      border-radius: 24px;
+      padding: clamp(18px, 3vw, 28px);
+      display: grid;
+      gap: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .tab {
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--borde);
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tab.activa {
+      background: linear-gradient(120deg, var(--azul), var(--turquesa));
+      color: #051325;
+      border-color: transparent;
+    }
+    .dual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .aviso {
+      font-size: 14px;
+      color: #f7c948;
+      min-height: 20px;
+    }
+    .blur {
+      filter: blur(3px);
+      pointer-events: none;
+      user-select: none;
+    }
+    .bloqueado {
+      pointer-events: none;
+      opacity: 0.45;
+      filter: grayscale(0.2);
+    }
+    .clase-card {
+      border: 1px solid var(--borde);
+      background: var(--tarjeta);
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .clase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: rgba(255,255,255,0.05);
+      font-size: 13px;
+    }
+
+    #selectGradoWrap {
+      display: none !important;
+    }
+
+    .mensaje {
+      font-size: 14px;
+      color: #cbd5f5;
+      min-height: 18px;
+    }
+    .form-panel {
+      display: grid;
+      gap: 14px;
+    }
+    .form-bloque {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--borde);
+      background: rgba(255,255,255,0.04);
+    }
+    .form-bloque h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .form-ayuda {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+    .acciones-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    main { padding: 10px clamp(16px, 5vw, 60px) 48px; }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero {
+      border: 1px solid var(--borde);
+      background: linear-gradient(145deg, rgba(31, 111, 235, 0.16), rgba(61, 214, 196, 0.08)), var(--tarjeta);
+      border-radius: 28px;
+      padding: clamp(18px, 4vw, 28px);
+      display: grid;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(247,201,72,0.55), transparent 65%);
+      filter: blur(12px);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--borde);
+      background: rgba(255,255,255,0.05);
+      font-size: 13px;
+    }
+
+    h2 { margin: 12px 0; font-size: 22px; }
+
+    .tarjeta {
+      border: 1px solid var(--borde);
+      background: var(--tarjeta);
+      border-radius: 20px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tarjeta h3 { margin: 6px 0 8px; font-size: 18px; }
+    .tarjeta p { margin: 0 0 10px; }
+
+    .seccion {
+      margin-top: 28px;
+    }
+
+    .modulos {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #04101f;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(247,201,72,0.9), rgba(61,214,196,0.9));
+    }
+
+    .mini {
+      font-size: 13px;
+      color: #cbd5f5;
+      margin: 4px 0 8px;
+    }
+
+    .retos {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+    }
+
+    .quiz {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quiz button {
+      text-align: left;
+      width: 100%;
+      border: 1px solid var(--borde);
+      background: rgba(255,255,255,0.04);
+      color: var(--texto);
+    }
+
+    .resultado { font-weight: 700; }
+
+    .progreso {
+      display: grid;
+      gap: 12px;
+    }
+
+    .barra {
+      height: 12px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .barra span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--turquesa), var(--azul));
+      width: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--borde);
+      text-align: left;
+    }
+    th { color: #cbd5f5; font-weight: 700; }
+    .tabla-wrap { overflow-x: auto; }
+
+    .tabla-intentos {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .tabla-intentos thead th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #9fb4e0;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--borde);
+      white-space: nowrap;
+    }
+    .tabla-intentos tbody td {
+      padding: 14px;
+      vertical-align: middle;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      line-height: 1.45;
+    }
+    .tabla-intentos tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .td-log-alumno {
+      width: 120px;
+      max-width: 120px;
+      font-size: 13px;
+      color: #9fb4e0;
+    }
+    .log-alumno-nombre {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 110px;
+    }
+    .log-alumno-repetido {
+      color: #64748b;
+      font-size: 18px;
+      line-height: 1;
+      padding-left: 4px;
+    }
+    .td-log-pregunta {
+      min-width: 220px;
+      font-weight: 600;
+      color: var(--texto);
+    }
+    .td-log-estado {
+      width: 108px;
+      text-align: center;
+    }
+    .td-log-fecha {
+      width: 148px;
+      white-space: nowrap;
+    }
+    .log-fecha {
+      font-size: 12px;
+      color: #9fb4e0;
+      font-weight: 500;
+    }
+    .badge-log {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 88px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-log-ok {
+      background: rgba(61, 214, 196, 0.18);
+      color: #3dd6c4;
+      border: 1px solid rgba(61, 214, 196, 0.4);
+    }
+    .badge-log-error {
+      background: rgba(247, 201, 72, 0.14);
+      color: #f7c948;
+      border: 1px solid rgba(247, 201, 72, 0.38);
+    }
+    .td-log-acciones {
+      width: 1%;
+      white-space: nowrap;
+    }
+    .tabla-acciones {
+      display: inline-flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .tabla-acciones button {
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      box-shadow: none;
+      transform: none;
+    }
+    .tabla-acciones button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+    .tabla-acciones .btn-marcar-correcta {
+      background: linear-gradient(120deg, rgba(61, 214, 196, 0.55), rgba(31, 111, 235, 0.5));
+      color: #e8f0ff;
+      border-color: rgba(61, 214, 196, 0.7);
+    }
+    .tabla-acciones .btn-log-corregir {
+      background: rgba(31, 111, 235, 0.28);
+      color: #e8f0ff;
+      border-color: rgba(31, 111, 235, 0.5);
+    }
+    .tabla-acciones .btn-log-eliminar {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .fila-intento-error td {
+      background: rgba(247, 201, 72, 0.06);
+    }
+    .fila-intento-error .td-log-pregunta {
+      border-left: 3px solid rgba(247, 201, 72, 0.75);
+      padding-left: 11px;
+    }
+
+    .opciones-correccion-log {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    .opciones-correccion-log button {
+      text-align: left;
+      width: 100%;
+    }
+    .opcion-correccion-btn.opcion-correcta,
+    #opciones button.opcion-correcta {
+      border-color: rgba(61, 214, 196, 0.65);
+      background: rgba(61, 214, 196, 0.2);
+      color: #e8f0ff;
+    }
+    #opciones button.opcion-incorrecta {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+    }
+    #opciones button:disabled {
+      opacity: 0.92;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .quiz-respuesta-revelada .resultado {
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 820px) {
+      .tabla-intentos thead .th-log-alumno,
+      .tabla-intentos tbody .td-log-alumno {
+        display: none;
+      }
+      .tabla-acciones {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        max-width: 160px;
+      }
+    }
+
+    .agenda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .lista-proyecto {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(61,214,196,0.18);
+      color: var(--texto);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .lecturas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .lectura {
+      background: rgba(255,255,255,0.04);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--borde);
+      display: grid;
+      gap: 6px;
+    }
+
+    .dashboard-docente {
+      display: grid;
+      gap: 18px;
+    }
+
+    .docente-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+      gap: 18px;
+    }
+
+    .docente-hero {
+      border: 1px solid rgba(61,214,196,0.22);
+      background:
+        radial-gradient(circle at top right, rgba(61,214,196,0.24), transparent 38%),
+        linear-gradient(140deg, rgba(31,111,235,0.24), rgba(11,18,36,0.95)),
+        rgba(255,255,255,0.05);
+      border-radius: 24px;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+      min-height: 100%;
+    }
+
+    .docente-hero h3,
+    .docente-panel h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .docente-hero p,
+    .docente-panel p {
+      margin: 0;
+    }
+
+    .docente-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .docente-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 13px;
+    }
+
+    .docente-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      border-radius: 20px;
+      border: 1px solid var(--borde);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      padding: 18px;
+      display: grid;
+      gap: 6px;
+      min-height: 124px;
+      align-content: start;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: #cbd5f5;
+    }
+
+    .kpi-value {
+      font-size: clamp(28px, 4vw, 34px);
+      line-height: 1;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .kpi-note {
+      font-size: 13px;
+      color: #9fb4e0;
+    }
+
+    .docente-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .docente-main-filas {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .docente-panel-registro {
+      padding: 26px 28px;
+      gap: 18px;
+    }
+
+    .docente-panel-registro .docente-panel-head h3 {
+      font-size: clamp(20px, 2.2vw, 26px);
+    }
+
+    .docente-panel-registro .docente-panel-head .mini {
+      font-size: 14px;
+      max-width: 720px;
+      line-height: 1.5;
+    }
+
+    .docente-panel-registro .tabla-wrap-registro {
+      max-height: min(65vh, 760px);
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--borde);
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .docente-panel-registro .tabla-intentos thead th {
+      font-size: 13px;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0f172a;
+      box-shadow: 0 1px 0 var(--borde);
+    }
+
+    .docente-panel-registro .tabla-intentos tbody td {
+      padding: 18px;
+      font-size: 15px;
+    }
+
+    .docente-panel-registro .td-log-alumno {
+      width: 160px;
+      max-width: 160px;
+      font-size: 14px;
+    }
+
+    .docente-panel-registro .log-alumno-nombre {
+      max-width: 150px;
+      font-size: 14px;
+    }
+
+    .docente-panel-registro .td-log-pregunta {
+      min-width: 280px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .docente-panel-registro .log-fecha {
+      font-size: 14px;
+    }
+
+    .docente-panel-registro .badge-log {
+      font-size: 13px;
+      padding: 8px 14px;
+      min-width: 112px;
+    }
+
+    .docente-panel-registro .tabla-acciones button {
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+
+    .docente-panel-registro .fila-intento-error .td-log-pregunta {
+      padding-left: 15px;
+    }
+
+    .docente-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .docente-panel {
+      border: 1px solid var(--borde);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)),
+        rgba(255,255,255,0.03);
+      border-radius: 22px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .docente-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .docente-panel-head .mini {
+      margin: 0;
+    }
+
+    .docente-feed {
+      display: grid;
+      gap: 10px;
+    }
+
+    .docente-feed-item {
+      display: grid;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .docente-feed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .docente-feed-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fbff;
+    }
+
+    .docente-feed-meta {
+      font-size: 12px;
+      color: #9fb4e0;
+    }
+
+    .docente-insights {
+      display: grid;
+      gap: 12px;
+    }
+
+    .docente-stat-line {
+      display: grid;
+      gap: 6px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .docente-stat-line strong {
+      font-size: 18px;
+    }
+
+    .docente-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .docente-actions .docente-panel {
+      min-width: 0;
+    }
+
+    .docente-actions .docente-panel-wide {
+      grid-column: span 2;
+    }
+
+    .docente-form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .docente-table table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .docente-competencias {
+      display: grid;
+      gap: 18px;
+    }
+
+    .docente-competencias-top {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.2fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .competencias-lista {
+      display: grid;
+      gap: 10px;
+    }
+
+    .competencia-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 14px;
+    }
+
+    .competencia-item span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .competencia-acciones {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .recurso-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .competencia-acciones button,
+    .recurso-acciones button {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      min-width: 72px;
+    }
+
+    .competencia-edicion {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .competencia-edicion input {
+      min-width: 0;
+    }
+
+    .competencia-item strong {
+      color: #9fe8de;
+      min-width: 24px;
+    }
+
+    .competencias-campos {
+      display: grid;
+      gap: 10px;
+    }
+
+    .competencia-fila {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .competencia-fila label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .competencias-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .competencias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .competencia-card {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+    }
+
+    .competencia-card h4 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .competencia-card p {
+      margin: 0;
+      font-size: 12px;
+      color: #9fb4e0;
+    }
+
+    .competencia-ring {
+      --valor: 0%;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: conic-gradient(var(--turquesa) var(--valor), rgba(255,255,255,0.08) 0);
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .competencia-ring::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: #14263d;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .competencia-ring span {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .competencia-vacio {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #cbd5f5;
+    }
+
+    .scratch-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.95fr);
+      gap: 18px;
+      padding: clamp(18px, 3vw, 28px);
+      border-radius: 28px;
+      border: 1px solid rgba(61,214,196,0.2);
+      background:
+        radial-gradient(circle at top left, rgba(247,201,72,0.16), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(31,111,235,0.18), transparent 36%),
+        rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+
+    .scratch-copy {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .scratch-copy h3 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 30px);
+    }
+
+    .scratch-copy p {
+      margin: 0;
+    }
+
+    .scratch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .scratch-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .scratch-card {
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      display: grid;
+      gap: 8px;
+    }
+
+    .scratch-card h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .scratch-card p {
+      margin: 0;
+      color: #cbd5f5;
+      font-size: 14px;
+    }
+
+    .scratch-stage {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .scratch-frame {
+      width: 100%;
+      min-height: 430px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      background: #0f172a;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.28);
+    }
+
+    .scratch-mock {
+      display: grid;
+      gap: 14px;
+      min-height: 430px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    }
+
+    .scratch-mock-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .scratch-mock-bar span {
+      color: #e8f0ff;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .scratch-mock-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .scratch-mock-buttons span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+    }
+
+    .scratch-mock-buttons span:nth-child(1) { background: #ff5f57; }
+    .scratch-mock-buttons span:nth-child(2) { background: #ffbd2e; }
+    .scratch-mock-buttons span:nth-child(3) { background: #28c940; }
+
+    .scratch-mock-panel {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(310px, 1.4fr);
+      gap: 14px;
+      align-items: stretch;
+      min-height: 330px;
+    }
+
+    .scratch-mock-palette,
+    .scratch-mock-stage {
+      border-radius: 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09);
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+    }
+
+    .scratch-mock-palette {
+      min-height: 330px;
+    }
+
+    .scratch-mock-sidebar-title {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .scratch-mock-block-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .scratch-mock-block {
+      border-radius: 999px;
+      color: #ffffff;
+      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1.4;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      min-width: 180px;
+      max-width: 100%;
+    }
+
+    .scratch-mock-block.block-motion {
+      background: linear-gradient(90deg, #3da7ff, #325fd8);
+    }
+
+    .scratch-mock-block.block-look {
+      background: linear-gradient(90deg, #a86dff, #744aea);
+    }
+
+    .scratch-mock-block.block-control {
+      background: linear-gradient(90deg, #f2cb58, #d8a33d);
+      color: #08203a;
+    }
+
+    .scratch-mock-stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #cbd5f5;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .scratch-mock-stage-area {
+      position: relative;
+      border-radius: 24px;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.09), transparent 20%),
+        radial-gradient(circle at 80% 15%, rgba(61,214,196,0.14), transparent 24%),
+        linear-gradient(180deg, #101a2d 0%, #0b1220 100%);
+      min-height: 300px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+      display: grid;
+      place-items: center;
+    }
+
+    .scratch-mock-stage-area::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      opacity: 0.08;
+    }
+
+    .scratch-mock-flag {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: #27d670;
+      display: grid;
+      place-items: center;
+      color: #08100e;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 0 0 4px rgba(39,214,112,0.18);
+    }
+
+    .scratch-cat {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      background: #ffffff;
+      border-radius: 50% 50% 48% 48%;
+      box-shadow: 0 16px 30px rgba(0,0,0,0.18);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .scratch-cat::before,
+    .scratch-cat::after {
+      content: '';
+      position: absolute;
+      top: -18px;
+      width: 30px;
+      height: 34px;
+      background: #ffffff;
+      border: 4px solid #000;
+      border-bottom-color: transparent;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .scratch-cat::before { left: 16px; transform: rotate(-12deg); }
+    .scratch-cat::after { right: 16px; transform: rotate(12deg); }
+
+    .scratch-cat-inner {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, #ffffff 38%, #f5f5f5 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
+    }
+
+    .scratch-cat-inner::before,
+    .scratch-cat-inner::after {
+      content: '';
+      position: absolute;
+      top: 32px;
+      width: 16px;
+      height: 18px;
+      border-radius: 50%;
+      background: #000;
+    }
+
+    .scratch-cat-inner::before { left: 20px; }
+    .scratch-cat-inner::after { right: 20px; }
+
+    .scratch-cat-nose {
+      position: absolute;
+      top: 54px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: #ff9d8e;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    .scratch-cat-mouth {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      width: 25px;
+      height: 14px;
+      border-bottom: 3px solid #000;
+      border-radius: 0 0 50% 50%;
+      transform: translateX(-50%);
+    }
+
+    .scratch-mock-footer {
+      margin-top: 4px;
+      color: #cbd5f5;
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 30px 20px 50px;
+      text-align: center;
+      color: #9fb4e0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 880px) {
+      header { grid-template-columns: 1fr; }
+      .retos { grid-template-columns: 1fr; }
+      .docente-top,
+      .docente-main-filas,
+      .scratch-lab {
+        grid-template-columns: 1fr;
+      }
+      .docente-panel-registro .tabla-wrap-registro {
+        max-height: 55vh;
+      }
+      .docente-competencias-top {
+        grid-template-columns: 1fr;
+      }
+      .docente-kpis {
+        grid-template-columns: 1fr 1fr;
+      }
+      .docente-actions .docente-panel-wide {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .portada {
+        padding: 10px 10px 24px;
+      }
+      .panel {
+        border-radius: 18px;
+      }
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+      .docente-kpis,
+      .docente-actions {
+        grid-template-columns: 1fr;
+      }
+      .docente-actions .docente-panel-wide {
+        grid-column: auto;
+      }
+      .competencia-fila,
+      .competencia-card {
+        grid-template-columns: 1fr;
+      }
+      .competencia-item,
+      .competencia-edicion {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+      .competencia-item {
+        flex-wrap: wrap;
+      }
+      .competencia-acciones {
+        width: 100%;
+        margin-left: 0;
+      }
+      .competencia-acciones button {
+        flex: 1;
+      }
+      .competencia-ring {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="marca">
+      <a href="#top" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:12px;">
+        <div class="logo">
+          <img src="multimedia/image.png" alt="IE 10008 Virgen del Carmen" onerror="this.parentElement.classList.add('fallback'); this.remove();">
+        </div>
+        <div>
+          <h1>Institución Educativa N° 10008</h1>
+          <h1>"Virgen del Carmen"</h1>
+          <div class="mini">Plataforma didáctica para primaria · Aula A.V.A.N.C.E</div>
+        </div>
+      </a>
+    </div>
+    <div class="cta-wrap">
+      <a class="boton" href="#retos">Empezar el reto</a>
+      <a class="boton" style="background:rgba(255,255,255,0.08); color: var(--texto); border:1px solid var(--borde)" href="#biblioteca">Ir a Biblioteca</a>
+      <a class="boton" style="background:rgba(255,255,255,0.08); color: var(--texto); border:1px solid var(--borde)" href="#login">Ingresar</a>
+      <button id="logoutHeader" class="boton boton-sec oculto" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <nav id="barraNavegacion" class="barra-navegacion oculto" aria-label="Navegación principal">
+    <a href="#clase">Clase</a>
+    <a href="#retos" data-nav-rol="estudiante">Retos</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#scratchAula">Scratch</a>
+    <a href="#biblioteca">Biblioteca</a>
+    <a href="#materialesAula">Materiales</a>
+    <a href="#panelEstudiante" data-nav-rol="estudiante">Mi panel</a>
+    <a href="#panelDocente" data-nav-rol="docente">Panel docente</a>
+  </nav>
+
+  <div id="portada" class="portada">
+    <div class="panel">
+      <p class="chip">Ingreso necesario</p>
+      <h2 style="margin:0">Bienvenido a Aula Virtual "A.V.A.N.C.E"</h2>
+      <p style="margin:0 0 6px">Elige si deseas iniciar sesión o registrarte. Estudiantes usan su DNI; docentes pueden usar DNI + correo.</p>
+      <div class="tabs">
+        <div class="tab activa" data-tab="login">Iniciar sesión</div>
+        <div class="tab" data-tab="registro">Registrarse</div>
+        <div class="tab" data-tab="invitado">Entrar como invitado</div>
+      </div>
+      <div id="vista-login">
+        <form id="loginFormTop" class="grid" style="gap:12px">
+          <div class="fila">
+            <div>
+              <label for="dniLogin">DNI</label>
+              <input id="dniLogin" name="dniLogin" required placeholder="8 dígitos" inputmode="numeric" pattern="\d*" maxlength="8" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8);" />
+            </div>
+            <div>
+              <label for="rolLogin">Soy</label>
+              <select id="rolLogin" name="rolLogin" required>
+                <option value="estudiante">Estudiante</option>
+                <option value="docente">Docente</option>
+              </select>
+            </div>
+          </div>
+          <div class="fila" id="filaCorreoLogin" style="display:none;">
+            <div>
+              <label for="correoLogin">Correo (solo docentes)</label>
+              <input id="correoLogin" name="correoLogin" type="email" placeholder="docente@correo.com" />
+            </div>
+          </div>
+          <div>
+            <label for="passwordLogin">Contrase&ntilde;a</label>
+            <input id="passwordLogin" name="passwordLogin" type="password" placeholder="Tu contrase&ntilde;a" autocomplete="current-password" />
+          </div>
+          <div class="fila">
+            <div>
+              <label for="gradoLogin">Grado</label>
+              <select id="gradoLogin" name="gradoLogin">
+                <option value="1">1°</option>
+                <option value="2">2°</option>
+                <option value="3">3°</option>
+                <option value="4">4°</option>
+                <option value="5">5°</option>
+                <option value="6">6°</option>
+              </select>
+            </div>
+            <div>
+              <label for="seccionLogin">Sección</label>
+              <select id="seccionLogin" name="seccionLogin">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+          </div>
+          <div class="aviso" id="loginMsgTop"></div>
+          <button type="submit">Entrar</button>
+        </form>
+      </div>
+      <div id="vista-registro" class="oculto">
+        <form id="registroForm" class="grid" style="gap:12px">
+          <div class="fila">
+            <div>
+              <label for="nombreReg">Nombre y apellido</label>
+              <input id="nombreReg" required placeholder="Ej. Ana López" />
+            </div>
+            <div>
+              <label for="rolReg">Soy</label>
+              <select id="rolReg" required>
+                <option value="estudiante">Estudiante</option>
+                <option value="docente">Docente</option>
+              </select>
+            </div>
+          </div>
+          <div class="fila">
+            <div>
+              <label for="dniReg">DNI</label>
+              <input id="dniReg" required placeholder="8 dígitos" inputmode="numeric" pattern="\d*" maxlength="8" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8);" />
+            </div>
+            <div id="campoCorreoReg" style="display:none;">
+              <label for="correoReg">Correo (docentes obligatorio)</label>
+              <input id="correoReg" type="email" placeholder="docente@correo.com" />
+            </div>
+          </div>
+          <div class="fila">
+            <div id="campoGrado">
+              <label for="gradoReg">Grado</label>
+              <select id="gradoReg">
+                <option value="1">1°</option>
+                <option value="2">2°</option>
+                <option value="3">3°</option>
+                <option value="4">4°</option>
+                <option value="5">5°</option>
+                <option value="6">6°</option>
+              </select>
+            </div>
+            <div>
+              <label for="seccionReg">Sección</label>
+              <select id="seccionReg">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="passwordReg">Contrase&ntilde;a</label>
+            <input id="passwordReg" type="password" required minlength="4" placeholder="Minimo 4 caracteres" autocomplete="new-password" />
+          </div>
+          <div class="aviso" id="registroMsg"></div>
+          <button type="submit">Crear cuenta</button>
+        </form>
+      </div>
+      <div id="vista-invitado" class="oculto">
+        <p>Puedes entrar como invitado. Tu progreso se guardará solo en este dispositivo.</p>
+        <button id="btnInvitado">Entrar como invitado</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <section id="clase" class="seccion">
+      <h2>Clase según tu grado</h2>
+      <div class="clase-card">
+        <div class="fila" style="align-items:center">
+          <div class="badge">Grado: <span id="gradoLabel">1</span></div>
+          <div class="badge" id="rolLabel"></div>
+          <div id="selectGradoWrap" class="fila" style="max-width:220px; margin-left:auto;">
+            <label for="selectGrado">Seleccionar grado</label>
+            <select id="selectGrado">
+              <option value="1">1°</option>
+              <option value="2">2°</option>
+              <option value="3">3°</option>
+              <option value="4">4°</option>
+              <option value="5">5°</option>
+              <option value="6">6°</option>
+            </select>
+          </div>
+        </div>
+        <div class="clase-grid">
+          <div>
+            <div class="tag">Tema</div>
+            <h3 id="temaClase">Operaciones básicas</h3>
+            <p id="textoClase">Practica sumas y restas con números pequeños usando objetos de tu casa.</p>
+          </div>
+          <div>
+            <div class="tag">Actividad previa</div>
+            <p id="actividadClase">Reúne 10 tapas y haz combinaciones: 6+4, 10-3, etc.</p>
+            <a id="linkVideo" href="https://www.youtube.com/results?search_query=sumas+y+restas+para+ni%C3%B1os+primaria" target="_blank" rel="noopener" class="boton boton-sec" style="display:inline-block; margin-top:6px;">Ver video</a>
+          </div>
+          <div>
+            <div class="tag">Cuestionario</div>
+            <p>Responde preguntas alineadas a este tema.</p>
+            <button id="btnEmpezarQuiz" type="button">Iniciar cuestionario</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="hero">
+      <p class="chip">Hoy aprendemos creando</p>
+      <h2 id="saludo">Explora, experimenta y comparte tus proyectos</h2>
+      <p id="intro">Una página pensada para que los alumnos de primaria descubran contenidos, resuelvan retos cortos y documenten sus logros en comunidad.</p>
+      <div class="chips">
+        <span class="chip">Matemática dinámica</span>
+        <span class="chip">Lectura en voz alta</span>
+        <span class="chip">Ciencia en el patio</span>
+        <span class="chip">Arte y expresión</span>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Mundos de Aprendizaje</h2>
+      <div class="grid modulos">
+        <article class="tarjeta">
+          <div class="icon">Δ</div>
+          <h3>Matemática en acción</h3>
+          <p>Minijuegos de cálculo mental, rompecabezas geométricos y retos con medidas reales.</p>
+          <button onclick="scrollToReto('math')">Explorar</button>
+        </article>
+        <article class="tarjeta">
+          <div class="icon">Aa</div>
+          <h3>Comunicación</h3>
+          <p>Lecturas breves, creación de micro‑cuentos y grabaciones de podcast escolar.</p>
+          <button onclick="scrollToReto('com')">Explorar</button>
+        </article>
+        <article class="tarjeta">
+          <div class="icon">⚛</div>
+          <h3>Ciencia y ambiente</h3>
+          <p>Experimentos con sensores caseros, meteorología y cuidado del agua.</p>
+          <button onclick="scrollToReto('sci')">Explorar</button>
+        </article>
+        <article class="tarjeta">
+          <div class="icon">✦</div>
+          <h3>Arte y movimiento</h3>
+          <p>Retos de dibujo guiado, ritmo corporal y creación de afiches para el barrio.</p>
+          <button onclick="scrollToReto('art')">Explorar</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="retos" class="seccion">
+      <h2>Reto Rápido del Día</h2>
+      <div id="avisoRetos" class="aviso oculto">Solo los estudiantes pueden realizar los retos y cuestionarios.</div>
+      <div class="retos" id="contenedorRetos">
+        <article class="tarjeta quiz" id="tarjetaQuiz">
+          <div class="tag">Puntaje: <span id="puntaje">0</span> ✦</div>
+          <h3 id="pregunta">Cargando pregunta...</h3>
+          <p class="mini" style="margin:0 0 8px">Un intento por pregunta. Si fallas, verás la respuesta correcta.</p>
+          <div id="opciones" class="grid" style="gap:8px"></div>
+          <div class="resultado" id="resultado"></div>
+          <button onclick="nuevaPregunta()">Quiero otra</button>
+        </article>
+        <article class="tarjeta">
+          <div class="tag">Reto creativo</div>
+          <h3>Construye un medidor de lluvia casero</h3>
+          <p>Materiales: botella plástica, regla, cinta y piedras pequeñas. Marca los centímetros, coloca la botella afuera y registra la cantidad de lluvia cada día.</p>
+          <p class="mini">Comparte tus datos en la clase y crea una gráfica con tus compañeros.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="proyectos" class="seccion">
+      <h2>Laboratorio de Proyectos</h2>
+      <div class="grid modulos">
+        <article class="tarjeta" id="math">
+          <div class="tag">Matemática</div>
+          <h3>Tienda escolar</h3>
+          <p>Organiza un mercado con precios reales. Los equipos calculan vueltos, porcentajes de descuento y registran ganancias.</p>
+          <ul class="lista-proyecto">
+            <li>📏 Diseña la lista de productos y precios.</li>
+            <li>🧮 Calcula combos y descuentos.</li>
+            <li>📊 Presenta resultados en una gráfica.</li>
+          </ul>
+        </article>
+        <article class="tarjeta" id="com">
+          <div class="tag">Comunicación</div>
+          <h3>Podcast «Voces del Carmen»</h3>
+          <p>Graba episodios de 3 minutos con noticias de la escuela, entrevistas y cuentos originales.</p>
+          <button onclick="alert('Tip: usa tu celular o la laptop para grabar y sube el audio a la carpeta de tu aula.')">Ver tip rápido</button>
+        </article>
+        <article class="tarjeta" id="sci">
+          <div class="tag">Ciencia</div>
+          <h3>Estación meteo patio</h3>
+          <p>Mide temperatura, viento y lluvia por una semana. Luego compara con el pronóstico oficial.</p>
+          <p class="mini">Objetivo: interpretar datos y explicar diferencias.</p>
+        </article>
+        <article class="tarjeta" id="art">
+          <div class="tag">Arte</div>
+          <h3>Mural «Cuidemos el agua»</h3>
+          <p>Dibuja escenas del barrio donde se ahorra agua. Usa plantillas geométricas y crea un collage comunitario.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="scratchAula" class="seccion">
+      <div class="scratch-lab">
+        <div class="scratch-copy">
+          <p class="chip">Scratch en el aula</p>
+          <h3>Programa, juega y crea historias paso a paso</h3>
+          <p>Este espacio ayuda a los alumnos a iniciarse en Scratch con proyectos visuales. Pueden explorar una creación incrustada y luego abrir el editor para construir la suya.</p>
+          <div class="scratch-actions">
+            <a class="boton" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Abrir Scratch oficial</a>
+            <a class="boton boton-sec" href="https://turbowarp.org/editor" target="_blank" rel="noopener">Abrir TurboWarp</a>
+            <a class="boton boton-sec" href="https://scratch.mit.edu/starter_projects/" target="_blank" rel="noopener">Ver proyectos iniciales</a>
+          </div>
+          <div class="scratch-links">
+            <article class="scratch-card">
+              <div class="tag">Animación</div>
+              <h4>Crea personajes que hablen y se muevan</h4>
+              <p>Ideal para practicar bloques de movimiento, apariencia y sonido con proyectos sencillos.</p>
+            </article>
+            <article class="scratch-card">
+              <div class="tag">Juego</div>
+              <h4>Aprende con retos interactivos</h4>
+              <p>Permite experimentar con eventos, puntajes, condiciones y mensajes entre personajes.</p>
+            </article>
+            <article class="scratch-card">
+              <div class="tag">Historia</div>
+              <h4>Cuenta cuentos digitales</h4>
+              <p>Muy útil para integrar creatividad, comunicación y secuencias narrativas en clase.</p>
+            </article>
+          </div>
+        </div>
+        <div class="scratch-stage">
+          <div class="scratch-frame">
+            <div class="scratch-mock">
+              <div class="scratch-mock-bar">
+                <span>Editor Scratch</span>
+                <div class="scratch-mock-buttons"><span></span><span></span><span></span></div>
+              </div>
+              <div class="scratch-mock-panel">
+                <div class="scratch-mock-palette">
+                  <div class="scratch-mock-block block-motion">al presionar bandera verde</div>
+                  <div class="scratch-mock-block block-motion">mover 10 pasos</div>
+                  <div class="scratch-mock-block block-look">decir "¡Hola!" por 2 segundos</div>
+                  <div class="scratch-mock-block block-control">si en el borde, rebotar</div>
+                </div>
+                <div class="scratch-mock-stage">
+                  <div class="scratch-mock-stage-header">
+                    <span>Escenario</span>
+                    <div class="scratch-mock-flag"></div>
+                  </div>
+                  <div class="scratch-mock-stage-area">
+                    <div class="scratch-cat">
+                    <div class="scratch-cat-inner">
+                      <div class="scratch-cat-nose"></div>
+                      <div class="scratch-cat-mouth"></div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mini">Vista ilustrativa del editor Scratch con bloques y el gato. Usa los botones superiores para abrir Scratch o TurboWarp en otra pestaña.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="biblioteca" class="seccion">
+      <h2>Biblioteca Viva</h2>
+      <div class="lecturas">
+        <div class="lectura">
+          <strong>Lectura en voz alta</strong>
+          <p>Elige un párrafo del cuento favorito, graba tu voz y comparte el audio.</p>
+          <span class="mini">Tiempo: 5 min</span>
+        </div>
+        <div class="lectura">
+          <strong>Mini‑reseña</strong>
+          <p>Escribe 3 frases: ¿Qué pasó? ¿Qué te gustó? ¿A quién se lo recomiendas?</p>
+          <span class="mini">Tiempo: 7 min</span>
+        </div>
+        <div class="lectura">
+          <strong>Búsqueda de palabras</strong>
+          <p>Encuentra 5 palabras nuevas, dibuja su significado y crea tarjetas.</p>
+          <span class="mini">Tiempo: 10 min</span>
+        </div>
+        <div class="lectura">
+          <strong>Club de debate</strong>
+          <p>En equipos, discutan si el personaje tomó la mejor decisión. Argumenta con evidencias.</p>
+          <span class="mini">Tiempo: 12 min</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="materialesAula" class="seccion">
+      <h2>Tareas y material del docente</h2>
+      <div class="tarjeta">
+        <p class="mini" id="materialesInfo">Aqui veras tareas, materiales, documentos y preguntas dejadas por tu docente.</p>
+        <div id="listaMaterialesAula" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="panelEstudiante" class="seccion oculto">
+      <h2>Panel del estudiante</h2>
+      <div class="grid modulos">
+        <article class="tarjeta">
+          <div class="tag">Avisos del aula</div>
+          <div id="listaAvisosEstudiante" class="lista-proyecto"></div>
+        </article>
+        <article class="tarjeta">
+          <div class="tag">Mis entregas</div>
+          <div id="listaEntregasEstudiante" class="lista-proyecto"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>Mi Progreso</h2>
+      <div class="progreso">
+        <div>Retos completados <span id="progLabel"></span></div>
+        <div class="barra"><span id="barra"></span></div>
+        <div class="agenda">
+          <div class="tarjeta">
+            <div class="tag">Hoy</div>
+            <p>Resuelve 1 reto rápido y comparte un audio de lectura.</p>
+          </div>
+          <div class="tarjeta">
+            <div class="tag">Semana</div>
+            <p>Avanza en el proyecto del mercado escolar y sube tu gráfica.</p>
+          </div>
+          <div class="tarjeta">
+            <div class="tag">Mes</div>
+            <p>Presenta tu segmento en el podcast «Voces del Carmen».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panelDocente" class="seccion oculto">
+      <h2>Panel docente</h2>
+      <!--
+      <div class="grid modulos">
+        <article class="tarjeta">
+          <div class="tag">Registro de cuestionarios</div>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr><th>Alumno</th><th>Pregunta</th><th>Correcta</th><th>Fecha</th></tr>
+              </thead>
+              <tbody id="tablaLogs"><tr><td colspan="4">Sin datos todavía.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <div class="tag">Resumen por alumno</div>
+          <div class="tabla-wrap">
+            <table>
+              <thead><tr><th>Alumno</th><th>Intentos</th><th>Aciertos</th><th>Efectividad</th></tr></thead>
+              <tbody id="tablaResumen"><tr><td colspan="4">Sin datos.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="tarjeta">
+          <div class="tag">Recomendar videos de YouTube</div>
+          <form id="formVideo" class="grid" style="gap:10px">
+            <div class="fila">
+              <div>
+                <label for="temaVideo">Tema</label>
+                <select id="temaVideo">
+                  <option value="matematica">Matemática</option>
+                  <option value="comunicacion">Comunicación</option>
+                  <option value="ciencia">Ciencia</option>
+                  <option value="arte">Arte</option>
+                </select>
+              </div>
+              <div>
+                <label for="tituloVideo">Título</label>
+                <input id="tituloVideo" required placeholder="Título del recurso" />
+              </div>
+            </div>
+            <div>
+              <label for="urlVideo">URL de YouTube</label>
+              <input id="urlVideo" required placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+            <div class="mensaje" id="videoMsg"></div>
+            <button type="submit">Agregar recomendación</button>
+          </form>
+        </article>
+        <article class="tarjeta">
+          <div class="tag">Videos recomendados</div>
+          <div class="fila">
+            <div>
+              <label for="filtroTema">Filtrar por tema</label>
+              <select id="filtroTema">
+                <option value="todos">Todos</option>
+                <option value="matematica">Matemática</option>
+                <option value="comunicacion">Comunicación</option>
+                <option value="ciencia">Ciencia</option>
+                <option value="arte">Arte</option>
+              </select>
+            </div>
+          </div>
+          <ul id="listaVideos" class="lista-proyecto" style="margin-top:10px"></ul>
+        </article>
+        <article class="tarjeta">
+          <div class="tag">Dejar tareas y material</div>
+          <form id="formMaterialAula" class="form-panel">
+            <div class="form-bloque">
+              <h3>1. Datos de la publicacion</h3>
+              <p class="form-ayuda">Primero indica el tipo de recurso, el grado y el titulo con el que se mostrara al estudiante.</p>
+              <div class="fila">
+              <div>
+                <label for="tipoMaterial">Tipo</label>
+                <select id="tipoMaterial">
+                  <option value="tarea">Tarea</option>
+                  <option value="material">Material</option>
+                  <option value="documento">Documento</option>
+                  <option value="preguntas">Preguntas</option>
+                </select>
+              </div>
+              <div>
+                <label for="gradoMaterial">Dirigido a</label>
+                <select id="gradoMaterial">
+                  <option value="todos">Todos los grados</option>
+                  <option value="1">1°</option>
+                  <option value="2">2°</option>
+                  <option value="3">3°</option>
+                  <option value="4">4°</option>
+                  <option value="5">5°</option>
+                  <option value="6">6°</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="tituloMaterial">Titulo</label>
+              <input id="tituloMaterial" required placeholder="Ej. Tarea de fracciones" />
+            </div>
+            </div>
+            <div class="form-bloque">
+              <h3>2. Contenido de la clase o tarea</h3>
+              <p class="form-ayuda">Aqui puedes escribir la explicacion, las indicaciones o el material principal que debe revisar el estudiante.</p>
+              <div>
+                <label for="detalleMaterial">Indicaciones o material</label>
+                <textarea id="detalleMaterial" required placeholder="Escribe aqui la explicacion, tarea o contenido de clase."></textarea>
+              </div>
+            <div>
+              <label for="urlMaterial">Enlace a documento o recurso (opcional)</label>
+              <input id="urlMaterial" placeholder="https://..." />
+            </div>
+            </div>
+            <div class="form-bloque">
+              <h3>3. Preguntas de refuerzo</h3>
+              <p class="form-ayuda">Si deseas, agrega una pregunta por linea para que el estudiante repase la clase.</p>
+              <div>
+                <label for="preguntasMaterial">Preguntas sobre la clase</label>
+                <textarea id="preguntasMaterial" placeholder="Una pregunta por linea."></textarea>
+              </div>
+            </div>
+            <div class="acciones-form">
+              <div class="mensaje" id="materialMsg"></div>
+              <button type="submit">Publicar material</button>
+            </div>
+          </form>
+        </article>
+        <article class="tarjeta">
+          <div class="tag">Material publicado</div>
+          <ul id="listaMaterialDocente" class="lista-proyecto"></ul>
+        </article>
+      </div>
+      -->
+      <div class="dashboard-docente">
+        <div class="docente-top">
+          <article class="docente-hero">
+            <div class="tag">Dashboard docente</div>
+            <h3>Centro de control del aula</h3>
+            <p>Supervisa el rendimiento, revisa la actividad reciente y publica recursos sin salir de esta vista.</p>
+            <div class="docente-hero-meta">
+              <span class="docente-pill" id="docenteEstadoSesion">Sesion activa</span>
+              <span class="docente-pill" id="docenteEstadoGrado">Vista por grado: 1°</span>
+              <span class="docente-pill" id="docenteEstadoTop">Mejor avance: sin registros</span>
+            </div>
+          </article>
+          <div class="docente-kpis">
+            <article class="kpi-card">
+              <span class="kpi-label">Intentos en cuestionarios</span>
+              <strong class="kpi-value" id="docenteMetricIntentos">0</strong>
+              <span class="kpi-note" id="docenteMetricIntentosNota">Sin actividad todavia</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Efectividad general</span>
+              <strong class="kpi-value" id="docenteMetricEfectividad">0%</strong>
+              <span class="kpi-note" id="docenteMetricEfectividadNota">Aun no hay respuestas evaluadas</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Estudiantes activos</span>
+              <strong class="kpi-value" id="docenteMetricActivos">0</strong>
+              <span class="kpi-note" id="docenteMetricActivosNota">Ningun alumno registrado en actividad</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Publicaciones del aula</span>
+              <strong class="kpi-value" id="docenteMetricPublicaciones">0</strong>
+              <span class="kpi-note" id="docenteMetricPublicacionesNota">Materiales y videos visibles</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="docente-main">
+          <article class="docente-panel docente-table docente-panel-registro">
+            <div class="docente-panel-head">
+              <div>
+                <div class="tag">Registro de cuestionarios</div>
+                <h3>Detalle por intento</h3>
+              </div>
+              <p class="mini">Los intentos con ❌ se corrigen eligiendo la <strong>respuesta correcta</strong> entre las opciones de la pregunta.</p>
+            </div>
+            <div class="tabla-wrap tabla-wrap-registro">
+              <table class="tabla-intentos">
+                <thead>
+                  <tr>
+                    <th class="th-log-alumno">Alumno</th>
+                    <th>Pregunta</th>
+                    <th>Resultado</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaLogs"><tr><td colspan="5">Sin datos todavia.</td></tr></tbody>
+              </table>
+            </div>
+            <div id="panelCorregirLog" class="form-bloque oculto" style="margin-top:14px">
+                <h3 style="margin:0">Corregir intento</h3>
+                <p class="form-ayuda" id="logEditAlumno"></p>
+                <form id="formCorregirLog" class="grid" style="gap:10px">
+                  <div>
+                    <label for="logPreguntaEdit">Pregunta</label>
+                    <textarea id="logPreguntaEdit" required placeholder="Texto de la pregunta registrada"></textarea>
+                  </div>
+                  <div id="logOpcionesWrap" class="oculto">
+                    <label>Elige la respuesta correcta</label>
+                    <div id="logOpcionesCorreccion" class="opciones-correccion-log grid" style="gap:8px"></div>
+                  </div>
+                  <p id="logOpcionesAviso" class="form-ayuda oculto">No se encontraron opciones para esta pregunta. Usa el resultado manual.</p>
+                  <div id="logResultadoManualWrap">
+                    <label for="logCorrectaEdit">Resultado manual</label>
+                    <select id="logCorrectaEdit">
+                      <option value="1">Correcta</option>
+                      <option value="0">Incorrecta</option>
+                    </select>
+                  </div>
+                  <div class="acciones-form">
+                    <button type="submit">Guardar correccion</button>
+                    <button type="button" id="btnCancelarLogEdit" class="boton-sec">Cancelar</button>
+                  </div>
+                  <div id="logEditMsg" class="mensaje"></div>
+                </form>
+              </div>
+            </article>
+
+          <div class="docente-main-filas">
+          <div class="docente-stack">
+            <article class="docente-panel docente-table">
+              <div class="docente-panel-head">
+                <div>
+                  <div class="tag">Actividad reciente</div>
+                  <h3>Ultimos movimientos del aula</h3>
+                </div>
+                <p class="mini">Registro de cuestionarios, videos y materiales publicados</p>
+              </div>
+              <div id="docenteFeed" class="docente-feed"></div>
+            </article>
+          </div>
+
+          <div class="docente-stack">
+            <article class="docente-panel docente-table">
+              <div class="docente-panel-head">
+                <div>
+                  <div class="tag">Resumen del grupo</div>
+                  <h3>Panorama rapido</h3>
+                </div>
+                <p class="mini">Lectura rapida del avance general</p>
+              </div>
+              <div class="docente-insights">
+                <div class="docente-stat-line">
+                  <span class="mini">Alumno con mejor efectividad</span>
+                  <strong id="docenteTopAlumno">Sin registros</strong>
+                  <span class="kpi-note" id="docenteTopAlumnoNota">Todavia no hay datos suficientes</span>
+                </div>
+                <div class="docente-stat-line">
+                  <span class="mini">Grado que estas revisando</span>
+                  <strong id="docenteGradoActivo">1°</strong>
+                  <span class="kpi-note">Puedes cambiarlo desde el selector superior</span>
+                </div>
+                <div class="docente-stat-line">
+                  <span class="mini">Recursos disponibles</span>
+                  <strong id="docenteRecursosActivos">0 recursos</strong>
+                  <span class="kpi-note" id="docenteRecursosActivosNota">Sin materiales ni videos por ahora</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="docente-panel docente-table">
+              <div class="docente-panel-head">
+                <div>
+                  <div class="tag">Resumen por alumno</div>
+                  <h3>Seguimiento individual</h3>
+                </div>
+                <p class="mini">Intentos, aciertos y efectividad</p>
+              </div>
+              <div class="tabla-wrap">
+                <table>
+                  <thead><tr><th>Alumno</th><th>Intentos</th><th>Aciertos</th><th>Efectividad</th></tr></thead>
+                  <tbody id="tablaResumen"><tr><td colspan="4">Sin datos.</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="docente-panel docente-table">
+              <div class="docente-panel-head">
+                <div>
+                  <div class="tag">Alumnos del aula</div>
+                  <h3>Estudiantes de tu grado y sección</h3>
+                </div>
+                <p class="mini">Se muestran los alumnos registrados en tu aula asignada</p>
+              </div>
+              <div class="tabla-wrap">
+                <table>
+                  <thead><tr><th>Alumno</th><th>DNI</th><th>Grado</th><th>Sección</th></tr></thead>
+                  <tbody id="tablaAlumnosDocente"><tr><td colspan="4">Sin alumnos registrados.</td></tr></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+          </div>
+        </div>
+
+        <article class="docente-panel docente-competencias">
+          <div class="docente-panel-head">
+            <div>
+              <div class="tag">Evaluación por competencias</div>
+              <h3>Gestiona competencias institucionales</h3>
+            </div>
+            <p class="mini">El docente escribe sus competencias y evalúa a cada alumno de su aula.</p>
+          </div>
+
+          <div class="docente-competencias-top">
+            <div class="docente-stack">
+              <form id="formCompetenciasDocente" class="docente-form-grid">
+                <div>
+                  <label for="competenciasDocenteInput">Nueva competencia</label>
+                  <textarea id="competenciasDocenteInput" placeholder="Escribe una o varias competencias, una por línea. Ejemplo: Resuelve problemas de cantidad"></textarea>
+                </div>
+                <div class="acciones-form">
+                  <div class="mensaje" id="competenciasDocenteMsg"></div>
+                  <button type="submit">Agregar competencia</button>
+                </div>
+              </form>
+
+              <div>
+                <p class="mini">Competencias activas</p>
+                <div id="listaCompetenciasDocente" class="competencias-lista"></div>
+              </div>
+            </div>
+
+            <div class="docente-stack">
+              <form id="formEvaluacionCompetencias" class="docente-form-grid">
+                <div class="fila">
+                  <div>
+                    <label for="alumnoCompetencia">Alumno</label>
+                    <select id="alumnoCompetencia"></select>
+                  </div>
+                  <div>
+                    <label>Resumen del aula</label>
+                    <div id="competenciasResumenInfo" class="competencias-info"></div>
+                  </div>
+                </div>
+                <div id="competenciasAlumnoCampos" class="competencias-campos"></div>
+                <div class="acciones-form">
+                  <div class="mensaje" id="evaluacionCompetenciasMsg"></div>
+                  <button type="submit">Guardar evaluación</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <p class="mini">Vista rápida del progreso por alumno</p>
+            <div id="resumenCompetenciasAlumnos" class="competencias-grid"></div>
+          </div>
+        </article>
+
+        <div class="docente-actions">
+          <article class="docente-panel">
+            <div class="docente-panel-head">
+              <div>
+                <div class="tag">Avisos</div>
+                <h3>Comunicados del aula</h3>
+              </div>
+              <p class="mini">Publica recordatorios visibles para estudiantes.</p>
+            </div>
+            <form id="formAvisoAula" class="docente-form-grid">
+              <div class="fila">
+                <div>
+                  <label for="tituloAviso">Titulo</label>
+                  <input id="tituloAviso" required placeholder="Ej. Reuni&oacute;n de padres" />
+                </div>
+                <div>
+                  <label for="gradoAviso">Dirigido a</label>
+                  <select id="gradoAviso">
+                    <option value="aula">Mi aula</option>
+                    <option value="todos">Todos los grados</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="mensajeAviso">Mensaje</label>
+                <textarea id="mensajeAviso" required placeholder="Escribe el aviso para tus estudiantes."></textarea>
+              </div>
+              <div class="acciones-form">
+                <div class="mensaje" id="avisoMsg"></div>
+                <button type="submit">Publicar aviso</button>
+              </div>
+            </form>
+            <div id="listaAvisosDocente" class="lista-proyecto"></div>
+          </article>
+
+          <article class="docente-panel">
+            <div class="docente-panel-head">
+              <div>
+                <div class="tag">Entregas</div>
+                <h3>Revisar tareas enviadas</h3>
+              </div>
+              <p class="mini">Califica de 0 a 20 y deja retroalimentaci&oacute;n.</p>
+            </div>
+            <div id="listaEntregasDocente" class="lista-proyecto"></div>
+          </article>
+
+          <article class="docente-panel">
+            <div class="docente-panel-head">
+              <div>
+                <div class="tag">Reportes</div>
+                <h3>Exportar avance del aula</h3>
+              </div>
+              <p class="mini">Genera una tabla de Excel con alumnos, intentos, competencias y entregas.</p>
+            </div>
+            <button type="button" id="btnReporteAula">Descargar reporte Excel</button>
+          </article>
+
+          <article class="docente-panel">
+            <div class="docente-panel-head">
+              <div>
+                <div class="tag">Historial</div>
+                <h3>Actividad reciente</h3>
+              </div>
+              <p class="mini">Registro de acciones importantes de la plataforma.</p>
+            </div>
+            <div id="listaHistorialDocente" class="lista-proyecto"></div>
+          </article>
+
+          <article class="docente-panel">
+            <div class="docente-panel-head">
+              <div>
+                <div class="tag">Videos</div>
+                <h3>Recomendar recursos</h3>
+              </div>
+              <p class="mini">Publica un video y filtra los ya agregados</p>
+            </div>
+            <form id="formVideo" class="docente-form-grid">
+              <div class="fila">
+                <div>
+                  <label for="temaVideo">Tema</label>
+                  <select id="temaVideo">
+                    <option value="matematica">Matematica</option>
+                    <option value="comunicacion">Comunicacion</option>
+                    <option value="ciencia">Ciencia</option>
+                    <option value="arte">Arte</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="tituloVideo">Titulo</label>
+                  <input id="tituloVideo" required placeholder="Titulo del recurso" />
+                </div>
+              </div>
+              <div>
+                <label for="urlVideo">URL de YouTube</label>
+                <input id="urlVideo" required placeholder="https://www.youtube.com/watch?v=..." />
+              </div>
+              <div class="mensaje" id="videoMsg"></div>
+              <div class="acciones-form">
+                <button type="submit" id="btnGuardarVideo">Agregar recomendacion</button>
+                <button type="button" id="btnCancelarVideo" class="boton-sec oculto">Cancelar edicion</button>
+              </div>
+            </form>
+            <div class="fila">
+              <div>
+                <label for="filtroTema">Filtrar por tema</label>
+                <select id="filtroTema">
+                  <option value="todos">Todos</option>
+                  <option value="matematica">Matematica</option>
+                  <option value="comunicacion">Comunicacion</option>
+                  <option value="ciencia">Ciencia</option>
+                  <option value="arte">Arte</option>
+                </select>
+              </div>
+            </div>
+            <ul id="listaVideos" class="lista-proyecto"></ul>
+          </article>
+
+          <article class="docente-panel docente-panel-wide">
+            <div class="docente-panel-head">
+              <div>
+                <div class="tag">Tareas y material</div>
+                <h3>Publicar para el aula</h3>
+              </div>
+              <p class="mini">Gestiona indicaciones, preguntas y recursos por grado</p>
+            </div>
+            <form id="formMaterialAula" class="form-panel">
+              <div class="form-bloque">
+                <h3>1. Datos de la publicacion</h3>
+                <p class="form-ayuda">Primero indica el tipo de recurso, el grado y el titulo con el que se mostrara al estudiante.</p>
+                <div class="fila">
+                  <div>
+                    <label for="tipoMaterial">Tipo</label>
+                    <select id="tipoMaterial">
+                      <option value="tarea">Tarea</option>
+                      <option value="material">Material</option>
+                      <option value="documento">Documento</option>
+                      <option value="preguntas">Preguntas</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="gradoMaterial">Dirigido a</label>
+                    <select id="gradoMaterial">
+                      <option value="todos">Todos los grados</option>
+                      <option value="1">1°</option>
+                      <option value="2">2°</option>
+                      <option value="3">3°</option>
+                      <option value="4">4°</option>
+                      <option value="5">5°</option>
+                      <option value="6">6°</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="tituloMaterial">Titulo</label>
+                  <input id="tituloMaterial" required placeholder="Ej. Tarea de fracciones" />
+                </div>
+              </div>
+              <div class="form-bloque">
+                <h3>2. Contenido de la clase o tarea</h3>
+                <p class="form-ayuda">Aqui puedes escribir la explicacion, las indicaciones o el material principal que debe revisar el estudiante.</p>
+                <div>
+                  <label for="detalleMaterial">Indicaciones o material</label>
+                  <textarea id="detalleMaterial" required placeholder="Escribe aqui la explicacion, tarea o contenido de clase."></textarea>
+                </div>
+                <div>
+                  <label for="urlMaterial">Enlace a documento o recurso (opcional)</label>
+                  <input id="urlMaterial" placeholder="https://..." />
+                </div>
+              </div>
+              <div class="form-bloque">
+                <h3>3. Preguntas de refuerzo</h3>
+                <p class="form-ayuda">Si deseas, agrega una pregunta por linea para que el estudiante repase la clase.</p>
+                <div>
+                  <label for="preguntasMaterial">Preguntas sobre la clase</label>
+                  <textarea id="preguntasMaterial" placeholder="Una pregunta por linea."></textarea>
+                </div>
+              </div>
+              <div class="acciones-form">
+                <div class="mensaje" id="materialMsg"></div>
+                <button type="submit" id="btnGuardarMaterial">Publicar material</button>
+                <button type="button" id="btnCancelarMaterial" class="boton-sec oculto">Cancelar edicion</button>
+              </div>
+            </form>
+            <ul id="listaMaterialDocente" class="lista-proyecto"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 [Dered Edthinson Effio Juape]. Todos los derechos de autor&iacute;a reconocidos. Permitida la reproducci&oacute;n del material educativo para uso escolar sin alteraciones y citando la fuente original.
+  </footer>
+
+  <script defer src="app.js?v=php-api"></script>
+</body>
+</html>

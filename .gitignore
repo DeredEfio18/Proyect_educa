@@ -1,0 +1,9 @@
+# Archivos temporales locales
+temp.txt
+
+# Configuración sensible
+proyect_educa_config.php
+
+# Sistema
+.DS_Store
+Thumbs.db
